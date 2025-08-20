@@ -1,0 +1,84 @@
+/* Base styles */
+body {
+    background-color: #f4eefa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    transition: transform 0.3s ease-in-out;
+    z-index: 1040;
+}
+
+.sidebar .nav-link {
+    color: #fff;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    display: block;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link:focus {
+    background-color: #7f33f0;
+    color: white;
+}
+
+.sidebar .sidebar-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #fff;
+    color: white;
+}
+
+/* Sidebar mobile toggle */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+}
+
+/* Sidebar scrollbar */
+.sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: #6a0dad transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: #6a0dad;
+    border-radius: 10px;
+}
+
+.main-content {
+    margin-left: 100px;
+    padding: 2rem;
+    width: 100%;
+}
+
+.thm {
+    background: #6a0dad !important;
+
+}

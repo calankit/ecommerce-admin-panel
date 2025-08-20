@@ -1,0 +1,37 @@
+body {
+    background: #eae6f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.form-box {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 320px;
+}
+
+.thm {
+    background-color: #6a0dad !important;
+    color: #6a0dad;
+
+}
+
+.thms {
+
+    color: #6a0dad;
+
+}
+
+
+.bg-purple {
+    background-color: #6f42c1 !important;
+}
+
+.text-purple {
+    color: #6f42c1 !important;
+}

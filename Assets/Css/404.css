@@ -1,0 +1,20 @@
+body {
+    background-color: #f8d7da;
+    color: #6a0dad;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.thm {
+    background-color: #6a0dad !important;
+    color: #6a0dad;
+
+}
+.thms {
+
+    color: #6a0dad;
+
+}

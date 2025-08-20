@@ -1,0 +1,60 @@
+body {
+    background-color: #f4eefa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+.sidebar {
+    height: 100vh;
+    background: #000;
+    color: white;
+    width: 220px;
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+}
+
+.nav-link {
+    color: #d6b3ff;
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    border-left: 4px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: #6a0dad;
+    color: white;
+    border-left: 4px solid white;
+}
+
+.main-content {
+    margin-left: 220px;
+    padding: 2rem;
+    width: 100%;
+}
+.thm{
+    background-color: #6a0dad !important;
+
+}
+
+/* Sidebar Scrollbar Styling */
+.sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: #6a0dad transparent;
+    /* For Firefox */
+}
+
+/* For Chrome, Edge, Safari */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: #6a0dad;
+    border-radius: 10px;
+}

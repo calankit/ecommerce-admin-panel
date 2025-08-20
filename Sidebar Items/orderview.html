@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order View</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../../Assets/Css/orderview.css" />
+</head>
+
+<body>
+    <div class="d-flex flex-wrap">
+        <!-- Sidebar -->
+        <nav class="sidebar p-3 text-light bg-dark" style="min-height: 100vh; width: 250px;">
+            <div class="sidebar-header fs-4 mb-3">Admin Panel</div>
+            <a href="../../index.html" class="nav-link text-light">
+                <i class="bi bi-speedometer me-2"></i> Dashboard
+            </a>
+            <!-- Products Dropdown -->
+            <div class="nav-item">
+                <a class="nav-link dropdown-toggle text-light" data-bs-toggle="collapse" href="#productsMenu">
+                    <i class="bi bi-box-seam me-2"></i> Products
+                </a>
+                <div class="collapse ps-4" id="productsMenu">
+                    <a href="../Sidebar Items/Product add.html" class="nav-link text-light">Add</a>
+                    <a href="../Sidebar Items/Product view.html" class="nav-link text-light">View</a>
+                </div>
+            </div>
+            <!-- Orders Dropdown -->
+            <div class="nav-item">
+                <a class="nav-link dropdown-toggle text-light" data-bs-toggle="collapse" href="#ordersMenu">
+                    <i class="bi bi-card-checklist me-2"></i> Orders
+                </a>
+                <div class="collapse ps-4" id="ordersMenu">
+                    <a href="../../Common/Sidebar Items/orderview.html" class="nav-link text-light">View</a>
+                </div>
+            </div>
+            <!-- Workers Dropdown -->
+            <div class="nav-item">
+                <a class="nav-link dropdown-toggle text-light" data-bs-toggle="collapse" href="#customersMenu">
+                    <i class="bi bi-people me-2"></i> Workers
+                </a>
+                <div class="collapse ps-4" id="customersMenu">
+                    <a href="./workeradd.html" class="nav-link text-light">Add</a>
+                    <a href="./workerview.html" class="nav-link text-light">View</a>
+                </div>
+            </div>
+            <!-- Static Links -->
+            <a href="../Sidebar Items/report.html" class="nav-link text-light">
+                <i class="bi bi-bar-chart-line me-2"></i> Reports
+            </a>
+            <a href="../Sidebar Items/discount.html" class="nav-link text-light">
+                <i class="bi bi-tags me-2"></i> Discounts
+            </a>
+            <!-- Logout Button -->
+            <button class="btn nav-link text-light d-flex align-items-center" data-bs-toggle="modal"
+                data-bs-target="#logoutModal">
+                <i class="bi bi-box-arrow-left me-2"></i> Logout
+            </button>
+            <!-- Footer -->
+            <div class="mt-auto text-center text-light pt-3 border-top">
+                <h6 class="fw-bold">Admin Logged In</h6>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content flex-grow-1 shadow bg-light p-4" style="min-height: 100vh;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Orders</h2>
+                <div>
+                    <select id="filterType" class="form-select d-inline w-auto me-2">
+                        <option value="all">All</option>
+                        <option value="day">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
+                    </select>
+                    <button class="btn thm text-light" data-bs-toggle="modal" data-bs-target="#addOrderModal">
+                        <i class="bi bi-plus-circle me-1"></i> Add Order
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="ordersTable" class="table table-bordered table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Customer</th>
+                            <th>Order ID</th>
+                            <th>Items</th>
+                            <th>Total (₹)</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderTableBody"></tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="4" class="text-end">Filtered Sales Total:</th>
+                            <th colspan="3" id="totalSales" class="fw-bold text-success">₹0</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div class="modal fade" id="logoutModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Logout</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">Are you sure you want to logout?</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-danger" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Order Modal -->
+    <div class="modal fade" id="addOrderModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="addOrderForm">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add New Order</h5>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3"><label class="form-label">Customer Name</label><input type="text"
+                                class="form-control" id="customerName" required></div>
+                        <div class="mb-3"><label class="form-label">Order ID</label><input type="text"
+                                class="form-control" id="orderId" required></div>
+                        <div class="mb-3"><label class="form-label">Items</label><input type="text" class="form-control"
+                                id="items" required></div>
+                        <div class="mb-3"><label class="form-label">Total (₹)</label><input type="number"
+                                class="form-control" id="total" required></div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="status" required>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Shipped">Shipped</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer"><button type="submit" class="btn btn-success">Add Order</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        function handleLogout() {
+            localStorage.clear();
+            window.location.href = "../../login.html";
+        }
+
+        function isInRange(date, filter) {
+            const now = new Date();
+            const d = new Date(date);
+
+            if (filter === "day") {
+                return d.toDateString() === now.toDateString();
+            }
+            if (filter === "week") {
+                const firstDay = new Date(now.setDate(now.getDate() - now.getDay()));
+                const lastDay = new Date(firstDay);
+                lastDay.setDate(firstDay.getDate() + 6);
+                return d >= firstDay && d <= lastDay;
+            }
+            if (filter === "month") {
+                return d.getMonth() === new Date().getMonth() && d.getFullYear() === new Date().getFullYear();
+            }
+            if (filter === "year") {
+                return d.getFullYear() === new Date().getFullYear();
+            }
+            return true;
+        }
+
+        function renderOrders() {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const filterType = document.getElementById('filterType').value;
+            const tbody = document.getElementById('orderTableBody');
+            let total = 0;
+            tbody.innerHTML = '';
+
+            const filtered = orders.filter(order => isInRange(order.date, filterType));
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">No orders found</td></tr>`;
+            } else {
+                filtered.forEach((order, index) => {
+                    total += parseFloat(order.total || 0);
+                    tbody.innerHTML += `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${order.customer}</td>
+              <td>${order.orderId}</td>
+              <td>${order.items}</td>
+              <td>₹${order.total}</td>
+              <td><span class="badge ${order.status === 'Delivered' ? 'bg-success' : order.status === 'Shipped' ? 'bg-primary' : 'bg-warning text-dark'}">${order.status}</span></td>
+              <td>${new Date(order.date).toLocaleDateString()}</td>
+            </tr>`;
+                });
+            }
+
+            document.getElementById('totalSales').textContent = `₹${total.toLocaleString()}`;
+
+            if ($.fn.DataTable.isDataTable('#ordersTable')) {
+                $('#ordersTable').DataTable().destroy();
+            }
+
+            $('#ordersTable').DataTable({
+                paging: false,
+                searching: true,
+                ordering: true,
+                lengthChange: false,
+                info: false,
+                language: {
+                    search: "_INPUT_",
+                    searchPlaceholder: "Search orders..."
+                }
+            });
+        }
+
+        document.getElementById('addOrderForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const newOrder = {
+                customer: document.getElementById('customerName').value.trim(),
+                orderId: document.getElementById('orderId').value.trim(),
+                items: document.getElementById('items').value.trim(),
+                total: document.getElementById('total').value.trim(),
+                status: document.getElementById('status').value,
+                date: new Date().toISOString()
+            };
+
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.push(newOrder);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            bootstrap.Modal.getInstance(document.getElementById('addOrderModal')).hide();
+            this.reset();
+            renderOrders();
+        });
+
+        document.getElementById('filterType').addEventListener('change', renderOrders);
+
+        document.addEventListener('DOMContentLoaded', renderOrders);
+    </script>
+</body>
+
+</html>
